@@ -3,7 +3,7 @@
 
 #include <cstddef>
 #include <vector>
-#include "avss/math/field.hpp"
+#include "field.hpp"
 
 /*
  * Resultado de la simulación centralizada del DKG.

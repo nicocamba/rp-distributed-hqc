@@ -1,11 +1,11 @@
-#include "avss/protocol/dkg/dkg.hpp"
+#include "dkg.hpp"
 
 #include <NTL/ZZ_pX.h>
 #include <stdexcept>
 #include <utility>
 
-#include "avss/protocol/avss/deal.hpp"
-#include "avss/protocol/avss/getshare.hpp"
+#include "deal.hpp"
+#include "getshare.hpp"
 
 namespace {
 

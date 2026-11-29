@@ -1,4 +1,4 @@
-#include "avss/math/polynomial.hpp"
+#include "polynomial.hpp"
 #include <algorithm>
 
 /*
