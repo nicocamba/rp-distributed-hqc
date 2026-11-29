@@ -1,7 +1,7 @@
 #ifndef PROXIMITY_PROOF_H
 #define PROXIMITY_PROOF_H
-#include "polynomial.hpp"
-#include "merkle.hpp"
+#include "auxiliares/polynomial.hpp"
+#include "auxiliares/merkle.hpp"
 #include <vector>
 #include <cstddef>
 

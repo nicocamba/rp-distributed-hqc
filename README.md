@@ -2,7 +2,7 @@
 
 Esta carpeta contiene el núcleo matemático y de protocolo de la implementación de la tesis, una demo AVSS (`avss_demo`) y un prototipo DKG honesto (`dkg_demo`). Se han dejado fuera las figuras, los ejecutables precompilados, los benchmarks y las pruebas unitarias.
 
-Fuente: [Lyna27/projet-avss](https://github.com/Lyna27/projet-avss). La carpeta conserva el algoritmo de ese repositorio; `src/field.cpp` incluye únicamente una adaptación del origen de aleatoriedad para Windows.
+Fuente: [Lyna27/projet-avss](https://github.com/Lyna27/projet-avss). La carpeta conserva el algoritmo de ese repositorio; `src/auxiliares/field.cpp` incluye únicamente una adaptación del origen de aleatoriedad para Windows.
 
 ## Qué implementa
 
@@ -28,22 +28,30 @@ Fuente: [Lyna27/projet-avss](https://github.com/Lyna27/projet-avss). La carpeta 
 AVSS/
 ├── avss_main.cpp          # Demo AVSS original de Lyna
 ├── dkg_main.cpp           # Punto de entrada de la demo DKG
-├── include/               # Declaraciones (.hpp), todas juntas
-├── src/                   # Implementaciones de funciones (.cpp), todas juntas
+├── include/
+│   ├── deal.hpp           # Declaración del Dealer AVSS
+│   ├── getshare.hpp       # Declaración de GetShare
+│   ├── dkg.hpp            # Declaración del coordinador DKG
+│   └── auxiliares/        # Declaraciones de las funciones de apoyo
+├── src/
+│   ├── deal.cpp           # Protocolo Deal
+│   ├── getshare.cpp       # Protocolo GetShare
+│   ├── dkg.cpp            # Coordinación de las n instancias AVSS
+│   └── auxiliares/        # Campo, polinomios, Merkle y prueba de proximidad
 └── CMakeLists.txt         # Instrucciones para compilar los ejecutables
 ```
 
-Los dos archivos del nivel principal son los programas que puedes ejecutar. `include/` contiene las declaraciones de las funciones y `src/` sus implementaciones. Los archivos permanecen juntos en esas carpetas; sus nombres indican qué parte del protocolo implementa cada uno.
+Los dos archivos del nivel principal son los programas que puedes ejecutar. `Deal`, `GetShare` y `DKG` quedan juntos directamente en `src/`, porque coordinan el protocolo. La carpeta `auxiliares/` agrupa las herramientas que usan esos algoritmos: campo finito y polinomios, Merkle y prueba de proximidad. `include/` refleja la misma separación para las declaraciones.
 
 | Archivo | Función |
 |---|---|
 | `avss_main.cpp` | Orquesta y muestra la ejecución de Deal y GetShare; hace las comprobaciones finales. |
 | `dkg_main.cpp` | Ejecuta la demo DKG honesta y muestra contribuciones, shares individuales y shares agregadas. |
 | `include/dkg.hpp`, `src/dkg.cpp` | Prepara una instancia AVSS por dealer, procesa las fases y suma las contribuciones. |
-| `include/field.hpp`, `src/field.cpp` | Tipo `FieldElement`, inicialización de `F_p` y muestreo aleatorio. En Windows usa CNG; en macOS/Linux usa `/dev/urandom`. |
-| `include/polynomial.hpp`, `src/polynomial.cpp` | Representación, generación, evaluación y operaciones con polinomios bivariados. |
-| `include/merkle.hpp`, `src/merkle.cpp` | SHA-256, árboles Merkle, compromisos y verificación de caminos. |
-| `include/proximity_proof.hpp`, `src/proximity_proof.cpp` | Prueba de proximidad, desafío Fiat–Shamir y aperturas Merkle. |
+| `include/auxiliares/field.hpp`, `src/auxiliares/field.cpp` | Tipo `FieldElement`, inicialización de `F_p` y muestreo aleatorio. En Windows usa CNG; en macOS/Linux usa `/dev/urandom`. |
+| `include/auxiliares/polynomial.hpp`, `src/auxiliares/polynomial.cpp` | Representación, generación, evaluación y operaciones con polinomios bivariados. |
+| `include/auxiliares/merkle.hpp`, `src/auxiliares/merkle.cpp` | SHA-256, árboles Merkle, compromisos y verificación de caminos. |
+| `include/auxiliares/proximity_proof.hpp`, `src/auxiliares/proximity_proof.cpp` | Prueba de proximidad, desafío Fiat–Shamir y aperturas Merkle. |
 | `include/deal.hpp`, `src/deal.cpp` | Mensajes y algoritmo del Dealer para el AVSS. |
 | `include/getshare.hpp`, `src/getshare.cpp` | Estado de cada participante, mensajes Echo/Ready y reconstrucción de shares. |
 | `CMakeLists.txt` | Compila las demos con C++17, NTL y GMP; añade la biblioteca del sistema necesaria para aleatoriedad en Windows. |

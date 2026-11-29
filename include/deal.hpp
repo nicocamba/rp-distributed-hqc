@@ -3,10 +3,10 @@
 
 #include <vector>
 #include <cstddef>
-#include "field.hpp"
-#include "polynomial.hpp"
-#include "merkle.hpp"
-#include "proximity_proof.hpp"  
+#include "auxiliares/field.hpp"
+#include "auxiliares/polynomial.hpp"
+#include "auxiliares/merkle.hpp"
+#include "auxiliares/proximity_proof.hpp"  
 
 /* 
  * Estructura que agrupa los datos públicos difundidos 

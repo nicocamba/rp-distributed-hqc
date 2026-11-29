@@ -10,10 +10,10 @@ find_library(NTL_LIBRARY NAMES ntl NTL REQUIRED)
 find_library(GMP_LIBRARY NAMES gmp REQUIRED)
 
 set(AVSS_CORE_SOURCES
-    src/field.cpp
-    src/polynomial.cpp
-    src/merkle.cpp
-    src/proximity_proof.cpp
+    src/auxiliares/field.cpp
+    src/auxiliares/polynomial.cpp
+    src/auxiliares/merkle.cpp
+    src/auxiliares/proximity_proof.cpp
     src/deal.cpp
     src/getshare.cpp
 )

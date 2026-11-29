@@ -6,7 +6,7 @@
 #include <NTL/ZZ_p.h>
 
 #include "dkg.hpp"
-#include "field.hpp"
+#include "auxiliares/field.hpp"
 
 namespace {
 
