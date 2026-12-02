@@ -10,7 +10,7 @@ Fuente: [Lyna27/projet-avss](https://github.com/Lyna27/projet-avss). La carpeta 
 2. **Deal.** Evalúa ambos polinomios en los puntos de los participantes. Forma los shares privados `aᵢⱼ=φ(xᵢ,xⱼ)` y `bᵢⱼ=r(xᵢ,xⱼ)`; construye compromisos Merkle; deriva `α` con Fiat–Shamir; forma `ψ=φ+αr`; y construye la prueba de proximidad.
 3. **GetShare.** Cada participante valida el mensaje del Dealer, intercambia subshares con pruebas Merkle mediante mensajes `Echo`, aplica los umbrales `Ready` y reconstruye por interpolación sus polinomios locales `φ(X,xᵢ)` y `r(X,xᵢ)`.
 4. **Comprobaciones de la demo.** `avss_main.cpp` verifica la prueba, los caminos Merkle y que una interpolación de `t+1` participantes recupere el secreto de ejemplo. También imprime las filas de shares, raíces de compromiso, resultado de las verificaciones, tiempo y número de hashes.
-5. **Prototipo DKG honesto.** `dkg_main.cpp` simula que cada participante escoge independientemente un elemento aleatorio de `F_p` y prepara un `Deal` AVSS completo para su contribución: sus propios `φᵢ`, `rᵢ`, matrices `Aᵢ` y `Bᵢ`, compromisos, prueba de proximidad y mensajes privados. Después se procesan las fases `Deal`, `Echo` y `Ready` de las `n` instancias AVSS activas. Cada participante suma las shares que recibió. Una interpolación de `t+1` shares agregadas comprueba que el resultado coincide con la suma de las contribuciones.
+5. **Prototipo DKG honesto.** `dkg_main.cpp` simula que cada participante escoge independientemente un elemento aleatorio de `F_p` y prepara un `Deal` AVSS completo para su contribución: sus propios `φᵢ`, `rᵢ`, matrices `Aᵢ` y `Bᵢ`, compromisos, prueba de proximidad y mensajes privados. Después se procesan las fases `Deal`, `Echo` y `Ready` de las `n` instancias AVSS activas. La demo interpola las shares de cada dealer para comprobar que recupera su secreto y luego interpola las shares agregadas para comprobar que recupera la suma de los secretos.
 
 ## Alcance y límites
 
@@ -103,6 +103,7 @@ En macOS/Linux, con NTL y GMP instalados, los mismos comandos CMake compilan la 
 - Las raíces Merkle públicas y la prueba de proximidad.
 - La aceptación/rechazo del Dealer y la validación de los mensajes Echo.
 - La propagación de Ready y la reconstrucción de `φ(X,xᵢ)`, `r(X,xᵢ)` y `s=φ(0,0)`.
+- En `dkg_demo`, la comprobación `Valid` para el secreto de cada dealer y para la reconstrucción final frente a la suma de todos los secretos.
 - El tiempo total y el contador de hashes.
 
 El código sirve para estudiar el flujo del protocolo y sus verificaciones. No debe interpretarse como una implementación completa del descifrado HQC ni como una configuración lista para producción.

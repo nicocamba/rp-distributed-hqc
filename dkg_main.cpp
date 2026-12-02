@@ -70,6 +70,11 @@ int main(int argc, char* argv[]) {
             std::cout << to_long(result.dealer_shares[dealer][participant]);
         }
         std::cout << "]\n";
+        std::cout << "  Reconstructed a_" << dealer + 1 << " from t+1 shares: "
+                  << to_long(result.dealer_reconstructed_secrets[dealer])
+                  << " ("
+                  << (result.dealer_reconstruction_matches[dealer] ? "Valid" : "Invalid")
+                  << ")\n";
     }
 
     std::cout << "\nAggregated share held by each participant:\n";
@@ -78,14 +83,23 @@ int main(int argc, char* argv[]) {
                   << " = " << to_long(result.participant_shares[participant]) << "\n";
     }
 
-    const FieldElement sampled_sum = result.aggregate_secret;
-    std::cout << "\nSum of dealer contributions (simulation check): "
-              << to_long(sampled_sum) << "\n";
-    std::cout << "Interpolation from t+1 aggregated shares: "
-              << (result.reconstruction_matches_sum ? "Valid" : "Invalid") << "\n";
-    std::cout << (result.reconstruction_matches_sum
-        ? "Honest DKG simulation completed successfully.\n"
-        : "Error: reconstructed value differs from the sum of contributions.\n");
+    bool every_dealer_reconstructs = true;
+    for (bool valid : result.dealer_reconstruction_matches)
+        every_dealer_reconstructs = every_dealer_reconstructs && valid;
 
-    return result.reconstruction_matches_sum ? 0 : 1;
+    std::cout << "\nExpected sum of dealer contributions: "
+              << to_long(result.aggregate_secret) << "\n";
+    std::cout << "Reconstructed sum from t+1 aggregated shares: "
+              << to_long(result.reconstructed_aggregate_secret) << "\n";
+    std::cout << "Final reconstruction: "
+              << (result.reconstruction_matches_sum ? "Valid" : "Invalid") << "\n";
+    std::cout << "Individual dealer reconstructions: "
+              << (every_dealer_reconstructs ? "all Valid" : "at least one Invalid") << "\n";
+
+    const bool success = every_dealer_reconstructs && result.reconstruction_matches_sum;
+    std::cout << (success
+        ? "Honest DKG simulation completed successfully.\n"
+        : "Error: at least one dealer secret or the final sum was reconstructed incorrectly.\n");
+
+    return success ? 0 : 1;
 }

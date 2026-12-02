@@ -13,8 +13,11 @@
 struct DKGResult {
     std::vector<FieldElement> dealer_secrets;
     std::vector<std::vector<FieldElement>> dealer_shares;
+    std::vector<FieldElement> dealer_reconstructed_secrets;
+    std::vector<bool> dealer_reconstruction_matches;
     std::vector<FieldElement> participant_shares;
     FieldElement aggregate_secret;
+    FieldElement reconstructed_aggregate_secret;
     bool reconstruction_matches_sum;
 };
 

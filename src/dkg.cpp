@@ -142,8 +142,11 @@ DKGResult run_dkg(
     DKGResult result;
     result.dealer_secrets.resize(n);
     result.dealer_shares.assign(n, std::vector<FieldElement>(n));
+    result.dealer_reconstructed_secrets.assign(n, FieldElement());
+    result.dealer_reconstruction_matches.assign(n, false);
     result.participant_shares.assign(n, FieldElement());
     NTL::conv(result.aggregate_secret, 0L);
+    NTL::conv(result.reconstructed_aggregate_secret, 0L);
     result.reconstruction_matches_sum = false;
 
     // Cada participante genera independientemente su contribución y prepara
@@ -174,10 +177,16 @@ DKGResult run_dkg(
             result.dealer_shares[dealer][participant] = share;
             result.participant_shares[participant] += share;
         }
+
+        result.dealer_reconstructed_secrets[dealer] = interpolate_at_zero(
+            x_coords, result.dealer_shares[dealer], threshold + 1);
+        result.dealer_reconstruction_matches[dealer] =
+            (result.dealer_reconstructed_secrets[dealer] == result.dealer_secrets[dealer]);
     }
 
-    const FieldElement reconstructed = interpolate_at_zero(
+    result.reconstructed_aggregate_secret = interpolate_at_zero(
         x_coords, result.participant_shares, threshold + 1);
-    result.reconstruction_matches_sum = (reconstructed == result.aggregate_secret);
+    result.reconstruction_matches_sum =
+        (result.reconstructed_aggregate_secret == result.aggregate_secret);
     return result;
 }
